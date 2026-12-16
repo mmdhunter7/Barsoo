@@ -33,3 +33,6 @@ dist-ssr
 
 # local dev backend (embedded postgres data)
 .backend/
+
+# lockfile not tracked in this repo (matches history)
+package-lock.json
