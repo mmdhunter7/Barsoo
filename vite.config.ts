@@ -15,4 +15,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      // Allow sandbox preview hosts ({port}-{sandbox}.e2b.app) to reach the dev server.
+      allowedHosts: [".e2b.app"],
+    },
+  },
 });

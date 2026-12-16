@@ -45,7 +45,7 @@ export function ConfirmDelete({ title, description, onConfirm, label = "حذف",
   );
 }
 
-/** Permanently deletes a driver or employee (and their sign-in account) after confirmation. */
+/** Soft-deletes a driver or employee after confirmation (hidden from all lists; a 6-second undo window is offered). */
 export function DeletePersonButton({ id, name, kind }: { id: string; name: string; kind: "driver" | "employee" }) {
   const queryClient = useQueryClient();
   return (

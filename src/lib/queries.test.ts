@@ -7,8 +7,10 @@ vi.mock("@/integrations/supabase/client", () => ({
     const chain = {
       select: () => chain,
       eq: (key: string, value: string) => { rows = rows.filter((row) => row[key as keyof typeof row] === value); return chain; },
+      is: (key: string, value: unknown) => { rows = rows.filter((row) => (row[key as keyof typeof row] ?? null) === value); return chain; },
       gte: () => chain,
       lte: () => chain,
+      or: () => chain,
       order: () => chain,
       limit: (count: number) => { rows = rows.slice(0, count); return chain; },
       then: (resolve: (value: unknown) => unknown) => Promise.resolve({ data: rows, count: rows.length, error: null }).then(resolve),

@@ -162,13 +162,24 @@ export const updatePerson = createServerFn({ method: "POST" })
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const { data: role } = await supabaseAdmin.from("user_roles").select("role").eq("user_id", data.id).eq("role", data.role).maybeSingle();
-    if (!role) throw new Error("کاربر یافت نشد");
+    const { data: existing } = await supabaseAdmin.from("user_roles").select("role").eq("user_id", data.id).eq("role", data.role).maybeSingle();
+    if (!existing) throw new Error("کاربر یافت نشد");
 
-    const authUpdate: { email?: string; password?: string } = { email: usernameToEmail(data.username) };
+    // Only touch the auth account when something actually changes: re-sending an
+    // unchanged email makes GoTrue run its email-change flow and reject the update
+    // with "already been registered" (every edit then fails as a duplicate username).
+    const { data: currentProfile } = await supabaseAdmin.from("profiles").select("username").eq("id", data.id).maybeSingle();
+    const usernameChanged = normalizeUsername(currentProfile?.username ?? "") !== data.username;
+    const authUpdate: { email?: string; password?: string; email_confirm?: boolean } = {};
+    if (usernameChanged) {
+      authUpdate.email = usernameToEmail(data.username);
+      authUpdate.email_confirm = true;
+    }
     if (data.password) authUpdate.password = data.password;
-    const { error: authErr } = await supabaseAdmin.auth.admin.updateUserById(data.id, { ...authUpdate, email_confirm: true });
-    if (authErr) throw new Error(friendlyAuthError(authErr.message));
+    if (Object.keys(authUpdate).length > 0) {
+      const { error: authErr } = await supabaseAdmin.auth.admin.updateUserById(data.id, authUpdate);
+      if (authErr) throw new Error(friendlyAuthError(authErr.message));
+    }
 
     const p = await supabaseAdmin
       .from("profiles")
@@ -236,7 +247,15 @@ export const deletePerson = createServerFn({ method: "POST" })
     if (owned.includes("admin")) throw new Error("حساب مدیر از این بخش قابل حذف نیست");
     const { data: profile } = await supabaseAdmin.from("profiles").select("avatar_url").eq("id", data.id).maybeSingle();
     const { error } = await supabaseAdmin.auth.admin.deleteUser(data.id);
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("حذف حساب انجام نشد؛ دوباره تلاش کنید");
+    // Nothing cascades from auth.users to the app tables, so the profile row must be
+    // removed here too — otherwise the person stays visible in the drivers/employees lists.
+    // Soft-delete keeps historical records (missions, payroll) reachable in the archive.
+    const { error: profileError } = await supabaseAdmin
+      .from("profiles")
+      .update({ deleted_at: new Date().toISOString(), is_active: false, updated_at: new Date().toISOString() })
+      .eq("id", data.id);
+    if (profileError) throw new Error("حذف اطلاعات کاربر انجام نشد؛ دوباره تلاش کنید");
     const avatar = ownedAvatarPath(profile?.avatar_url, data.id);
     if (avatar) await supabaseAdmin.storage.from("avatars").remove([avatar]);
     return { ok: true };
