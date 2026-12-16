@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { isValidUsername, ROLE_HOME, ROLE_LABEL, usernameToEmail, type AppRole } from "@/lib/fa";
+import { isValidUsername, ROLE_HOME, ROLE_LABEL, toEnDigits, usernameToEmail, type AppRole } from "@/lib/fa";
 import { cn } from "@/lib/utils";
 import { meQuery } from "@/lib/queries";
 import { ALIVE_KEY, REMEMBER_KEY } from "@/lib/session";
@@ -69,7 +69,8 @@ function LoginPage() {
     setLoading(true);
     localStorage.setItem(REMEMBER_KEY, remember ? "1" : "0");
     sessionStorage.setItem(ALIVE_KEY, "1");
-    const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password });
+    // Persian-keyboard digits in the password are normalized (usernames already are).
+    const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password: toEnDigits(password) });
     if (error) {
       setLoading(false);
       if (/fetch|network/i.test(error.message)) {

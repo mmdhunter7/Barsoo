@@ -80,7 +80,7 @@ export const bootstrapAdmin = createServerFn({ method: "POST" })
 
     const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
       email: usernameToEmail(data.username),
-      password: data.password,
+      password: toEnDigits(data.password),
       email_confirm: true,
       user_metadata: { username: data.username, full_name: data.fullName },
     });
@@ -106,7 +106,7 @@ export const createPerson = createServerFn({ method: "POST" })
 
     const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
       email: usernameToEmail(data.username),
-      password: data.password,
+      password: toEnDigits(data.password),
       email_confirm: true,
       user_metadata: { username: data.username, full_name: data.fullName },
     });
@@ -175,7 +175,7 @@ export const updatePerson = createServerFn({ method: "POST" })
       authUpdate.email = usernameToEmail(data.username);
       authUpdate.email_confirm = true;
     }
-    if (data.password) authUpdate.password = data.password;
+    if (data.password) authUpdate.password = toEnDigits(data.password);
     if (Object.keys(authUpdate).length > 0) {
       const { error: authErr } = await supabaseAdmin.auth.admin.updateUserById(data.id, authUpdate);
       if (authErr) throw new Error(friendlyAuthError(authErr.message));

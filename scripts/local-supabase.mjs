@@ -315,10 +315,23 @@ async function main() {
   serve({
     port: API_PORT,
     hostname: "127.0.0.1",
-    fetch(request, env) {
+    async fetch(request, env) {
       const url = new URL(request.url);
       if (url.pathname.startsWith("/auth/v1/admin/")) return adminShim(request, url, sql);
-      return app.fetch(request, { peerAddress: env?.incoming?.socket?.remoteAddress ?? null });
+      const res = await app.fetch(request, { peerAddress: env?.incoming?.socket?.remoteAddress ?? null });
+      // Sign-in diagnostics (never log secrets — only shape + outcome).
+      if (url.pathname === "/auth/v1/token" && request.method === "POST") {
+        let email = null, pwLen = null, pwAscii = null;
+        try {
+          const body = await request.clone().json();
+          email = body.email ?? null;
+          const pw = String(body.password ?? "");
+          pwLen = pw.length;
+          pwAscii = /^[\x20-\x7e]+$/.test(pw);
+        } catch { /* non-json body */ }
+        console.log(`[auth] token email=${email} pw_len=${pwLen} pw_ascii_only=${pwAscii} host=${request.headers.get("host")} origin=${request.headers.get("origin") ?? "-"} -> ${res.status}`);
+      }
+      return res;
     },
   });
   console.log(`[local-supabase] ready on http://127.0.0.1:${API_PORT} (pg on ${PG_PORT})`);

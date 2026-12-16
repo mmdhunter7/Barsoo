@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { uploadAvatar } from "@/hooks/use-avatar-url";
-import { ROLE_LABEL, formatJalali, toFaDigits, usernameToEmail } from "@/lib/fa";
+import { ROLE_LABEL, formatJalali, toEnDigits, toFaDigits, usernameToEmail } from "@/lib/fa";
 import { meQuery } from "@/lib/queries";
 import { readError } from "@/lib/errors";
 
@@ -58,12 +58,12 @@ export function AccountPage() {
     if (pw.next.length < 6) return void toast.error("رمز جدید حداقل ۶ کاراکتر باشد");
     if (pw.next !== pw.confirm) return void toast.error("تکرار رمز جدید یکسان نیست");
     setSavingPw(true);
-    const check = await supabase.auth.signInWithPassword({ email: usernameToEmail(me.profile.username), password: pw.current });
+    const check = await supabase.auth.signInWithPassword({ email: usernameToEmail(me.profile.username), password: toEnDigits(pw.current) });
     if (check.error) {
       setSavingPw(false);
       return void toast.error("رمز عبور فعلی اشتباه است");
     }
-    const { error } = await supabase.auth.updateUser({ password: pw.next });
+    const { error } = await supabase.auth.updateUser({ password: toEnDigits(pw.next) });
     setSavingPw(false);
     if (error) return void toast.error(error.message);
     setPw({ current: "", next: "", confirm: "" });

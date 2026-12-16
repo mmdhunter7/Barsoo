@@ -16,6 +16,23 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    plugins: [
+      {
+        // The preview must work under any surface host, so the browser-side Supabase
+        // URL is the page's own origin (the vite proxy forwards /rest, /auth, /storage
+        // to the local backend). SSR keeps the env-supplied URL as fallback.
+        name: "supabase-same-origin-url",
+        enforce: "post",
+        transform(code, id) {
+          if (!id.includes("integrations/supabase/client.ts")) return null;
+          const out = code.replace(
+            /import\.meta\.env\[["']VITE_SUPABASE_URL["']\]/g,
+            `((typeof window!=="undefined"&&typeof location!=="undefined"&&location.origin&&/^https?:/.test(location.origin))?location.origin:import.meta.env["VITE_SUPABASE_URL"])`,
+          );
+          return out === code ? null : `/* supabase-same-origin-url */\n${out}`;
+        },
+      },
+    ],
     server: {
       // Allow sandbox preview hosts ({port}-{sandbox}.e2b.app) to reach the dev server.
       allowedHosts: [".e2b.app"],
