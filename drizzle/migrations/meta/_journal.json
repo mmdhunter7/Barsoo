@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797073927099,
+      "tag": "0000_secure_deletion_functions_static_commands",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797074035506,
+      "tag": "0001_verify_deletion_security_regressions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797074255037,
+      "tag": "0002_atomic_private_first_admin_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797228365486,
+      "tag": "0003_one_payroll_statement_per_driver_month",
+      "breakpoints": true
+    }
+  ]
+}

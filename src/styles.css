@@ -1,0 +1,341 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-electric: var(--electric);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-dash: dash 6s linear infinite;
+}
+
+:root {
+  --radius: 0.9rem;
+  /* Brand: Barsoo teal (logo), deep navy, electric blue, cyan, a touch of violet */
+  --background: oklch(0.985 0.012 180);
+  --foreground: oklch(0.3 0.05 185);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.3 0.05 185);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.3 0.05 185);
+  --primary: oklch(0.68 0.13 182);
+  --primary-foreground: oklch(0.99 0.005 180);
+  --primary-glow: oklch(0.8 0.13 195);
+  --secondary: oklch(0.955 0.02 180);
+  --secondary-foreground: oklch(0.3 0.05 185);
+  --muted: oklch(0.96 0.014 180);
+  --muted-foreground: oklch(0.52 0.04 185);
+  --accent: oklch(0.95 0.03 190);
+  --accent-foreground: oklch(0.3 0.07 200);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.68 0.15 155);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.8 0.15 80);
+  --warning-foreground: oklch(0.25 0.05 70);
+  --navy: oklch(0.38 0.065 185);
+  --navy-deep: oklch(0.28 0.055 185);
+  --navy-foreground: oklch(0.97 0.015 180);
+  --electric: oklch(0.55 0.1 195);
+  --cyan: oklch(0.8 0.12 185);
+  --violet: oklch(0.45 0.08 185);
+  --border: oklch(0.91 0.025 180);
+  --input: oklch(0.9 0.028 180);
+  --ring: oklch(0.68 0.13 182);
+  --chart-1: oklch(0.68 0.13 182);
+  --chart-2: oklch(0.45 0.08 185);
+  --chart-3: oklch(0.85 0.1 180);
+  --chart-4: oklch(0.75 0.14 75);
+  --chart-5: oklch(0.8 0.15 80);
+  --sidebar: oklch(0.98 0.015 175);
+  --sidebar-foreground: oklch(0.3 0.05 185);
+  --sidebar-primary: oklch(0.48 0.1 182);
+  --sidebar-primary-foreground: oklch(0.25 0.05 185);
+  --sidebar-accent: oklch(0.92 0.045 175);
+  --sidebar-accent-foreground: oklch(0.3 0.06 185);
+  --sidebar-border: oklch(0.87 0.035 175);
+  --sidebar-ring: oklch(0.72 0.13 182);
+  --plate-face: oklch(0.99 0 0);
+  --plate-ink: oklch(0.18 0 0);
+  --plate-band: oklch(0.37 0.17 264);
+  --plate-band-foreground: oklch(0.99 0 0);
+  --plate-metal: oklch(0.76 0.008 230);
+  --plate-highlight: oklch(0.96 0.004 230);
+  --plate-flag-green: oklch(0.58 0.16 150);
+  --plate-flag-red: oklch(0.56 0.22 25);
+  --plate-shadow: 0 2px 4px color-mix(in oklab, var(--plate-ink) 15%, transparent), inset 0 1px 0 var(--plate-highlight);
+
+  --gradient-brand: linear-gradient(120deg, var(--primary) 0%, var(--cyan) 45%, var(--electric) 100%);
+  --gradient-sidebar: linear-gradient(155deg, var(--sidebar) 0%, color-mix(in oklab, var(--success) 15%, var(--card)) 48%, color-mix(in oklab, var(--cyan) 18%, var(--card)) 100%);
+  --gradient-brand-soft: linear-gradient(135deg, color-mix(in oklab, var(--primary) 14%, transparent), color-mix(in oklab, var(--electric) 10%, transparent));
+  --gradient-hero: radial-gradient(1200px 600px at 85% -10%, color-mix(in oklab, var(--primary) 45%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 0% 30%, color-mix(in oklab, var(--violet) 30%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--navy-deep), var(--navy));
+  --gradient-text: linear-gradient(100deg, var(--primary-glow), var(--cyan) 40%, oklch(0.9 0.1 175));
+  --gradient-violet: linear-gradient(135deg, var(--electric), var(--violet));
+  --gradient-sunrise: linear-gradient(135deg, var(--warning), oklch(0.7 0.18 40));
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--navy) 6%, transparent), 0 8px 24px -12px color-mix(in oklab, var(--navy) 18%, transparent);
+  --shadow-elegant: 0 20px 50px -20px color-mix(in oklab, var(--primary) 55%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent), 0 10px 40px -8px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+.dark {
+  --background: oklch(0.16 0.05 265);
+  --foreground: oklch(0.96 0.01 240);
+  --card: oklch(0.21 0.055 264);
+  --card-foreground: oklch(0.96 0.01 240);
+  --popover: oklch(0.21 0.055 264);
+  --popover-foreground: oklch(0.96 0.01 240);
+  --secondary: oklch(0.26 0.05 262);
+  --secondary-foreground: oklch(0.96 0.01 240);
+  --muted: oklch(0.26 0.05 262);
+  --muted-foreground: oklch(0.72 0.03 250);
+  --accent: oklch(0.28 0.06 200);
+  --accent-foreground: oklch(0.96 0.01 240);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+@utility bg-gradient-sidebar {
+  background-image: var(--gradient-sidebar);
+}
+@utility bg-gradient-brand-soft {
+  background-image: var(--gradient-brand-soft);
+}
+@utility bg-gradient-hero {
+  background-image: var(--gradient-hero);
+}
+@utility bg-gradient-violet {
+  background-image: var(--gradient-violet);
+}
+@utility bg-gradient-sunrise {
+  background-image: var(--gradient-sunrise);
+}
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-brand {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@utility glass {
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid color-mix(in oklab, var(--card) 60%, transparent);
+}
+@utility glass-dark {
+  background: color-mix(in oklab, var(--navy-deep) 45%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid color-mix(in oklab, var(--navy-foreground) 12%, transparent);
+}
+@utility grid-lines {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--navy-foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--navy-foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@utility btn-shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, color-mix(in oklab, white 35%, transparent) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -200; }
+}
+
+/* ---------- Map (Leaflet) ---------- */
+:root {
+  --route-1: oklch(0.62 0.14 182);
+  --route-2: oklch(0.58 0.21 258);
+  --route-3: oklch(0.66 0.2 35);
+  --route-4: oklch(0.56 0.21 300);
+  --route-5: oklch(0.7 0.17 140);
+  --route-6: oklch(0.65 0.22 0);
+  --route-7: oklch(0.72 0.15 85);
+  --route-8: oklch(0.5 0.12 230);
+}
+.route-line { stroke-linecap: round; stroke-linejoin: round; }
+.route-dashed { stroke-dasharray: 8 8; }
+.route-c1 { stroke: var(--route-1); } .route-c2 { stroke: var(--route-2); } .route-c3 { stroke: var(--route-3); } .route-c4 { stroke: var(--route-4); }
+.route-c5 { stroke: var(--route-5); } .route-c6 { stroke: var(--route-6); } .route-c7 { stroke: var(--route-7); } .route-c8 { stroke: var(--route-8); }
+.map-pin-wrap { background: transparent; border: 0; }
+.map-pin {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 3px solid var(--card); box-shadow: 0 4px 12px color-mix(in oklab, var(--navy) 35%, transparent);
+  color: var(--primary-foreground); font: 800 12px var(--font-sans);
+}
+.map-pin span { transform: rotate(45deg); }
+.map-pin-home { border-radius: 8px; transform: none; }
+.map-pin-home span { transform: none; }
+.map-pin-depot { border-radius: 10px; transform: none; width: 34px; height: 34px; }
+.map-pin-depot span { transform: none; }
+.pin-depot { background: var(--navy); }
+.pin-neutral { background: var(--muted-foreground); }
+.pin-c1 { background: var(--route-1); } .pin-c2 { background: var(--route-2); } .pin-c3 { background: var(--route-3); } .pin-c4 { background: var(--route-4); }
+.pin-c5 { background: var(--route-5); } .pin-c6 { background: var(--route-6); } .pin-c7 { background: var(--route-7); } .pin-c8 { background: var(--route-8); }
+.bg-route-1 { background: var(--route-1); } .bg-route-2 { background: var(--route-2); } .bg-route-3 { background: var(--route-3); } .bg-route-4 { background: var(--route-4); }
+.bg-route-5 { background: var(--route-5); } .bg-route-6 { background: var(--route-6); } .bg-route-7 { background: var(--route-7); } .bg-route-8 { background: var(--route-8); }
+.leaflet-container { font-family: var(--font-sans); }
+
+/* Vehicle plates preserve physical plate colors in either app theme. */
+.license-plate {
+  display: inline-grid;
+  grid-template-columns: 28px minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  height: 68px;
+  padding: 4px;
+  border: 3px solid var(--plate-metal);
+  border-radius: 7px;
+  background: var(--plate-face);
+  color: var(--plate-ink);
+  box-shadow: var(--plate-shadow);
+  text-align: center;
+  overflow: hidden;
+  letter-spacing: 0;
+}
+.license-plate-band { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding: 5px 3px; border-radius: 2px; background: var(--plate-band); color: var(--plate-band-foreground); text-align: left; font-size: 8px; line-height: 1.3; }
+.license-plate-flag { display: flex; flex-direction: column; height: 12px; width: 20px; }
+.license-plate-flag i { flex: 1; background: var(--plate-face); }
+.license-plate-flag i:first-child { background: var(--plate-flag-green); }
+.license-plate-flag i:last-child { background: var(--plate-flag-red); }
+.license-plate-number, .license-plate-letter { font-size: 30px; font-weight: 900; line-height: 1; }
+.license-plate-region { align-self: stretch; border-left: 2px solid var(--plate-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.license-plate-region > span { font-size: 12px; font-weight: 800; line-height: 1.2; }
+.license-plate-region > b { font-size: 26px; line-height: 1; }
+.license-plate-edit { max-width: 360px; height: 78px; }
+.license-plate .license-plate-field { min-width: 0; height: 42px; padding: 0 2px; border: 0; border-radius: 3px; background: var(--plate-face); color: var(--plate-ink); box-shadow: none; text-align: center; font-size: 28px; font-weight: 900; }
+.license-plate .license-plate-field::placeholder { color: var(--plate-metal); }
+.license-plate-select { width: 100%; height: 42px; padding: 0; border: 0; background: var(--plate-face); color: var(--plate-ink); font-size: 26px; font-weight: 900; text-align: center; }
+.license-plate-field:focus-visible, .license-plate-select:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.driver-stamp { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; background: var(--gradient-brand-soft); color: var(--accent-foreground); }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body:has(#payroll-print) * { visibility: hidden; }
+  body:has(#payroll-print) #payroll-print,
+  body:has(#payroll-print) #payroll-print * { visibility: visible; }
+  body:has(#payroll-print) #payroll-print {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  body:has(#payroll-print) #payroll-print section { break-inside: avoid; }
+}
