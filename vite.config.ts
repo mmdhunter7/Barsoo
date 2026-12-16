@@ -19,6 +19,13 @@ export default defineConfig({
     server: {
       // Allow sandbox preview hosts ({port}-{sandbox}.e2b.app) to reach the dev server.
       allowedHosts: [".e2b.app"],
+      // Browser-side Supabase calls go to the preview origin; forward them to the
+      // local Supabase-compatible stack started by `node scripts/local-supabase.mjs`.
+      proxy: {
+        "/rest": "http://127.0.0.1:54321",
+        "/auth": "http://127.0.0.1:54321",
+        "/storage": "http://127.0.0.1:54321",
+      },
     },
   },
 });
