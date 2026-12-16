@@ -72,7 +72,11 @@ function LoginPage() {
     const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password });
     if (error) {
       setLoading(false);
-      toast.error(/banned/i.test(error.message) ? "حساب شما غیرفعال شده است. با مدیر سیستم تماس بگیرید." : "نام کاربری یا رمز عبور اشتباه است");
+      if (/fetch|network/i.test(error.message)) {
+        toast.error("ارتباط با سرور برقرار نشد؛ صفحه را تازه‌سازی کنید (Ctrl+Shift+R) و دوباره تلاش کنید.");
+      } else {
+        toast.error(/banned/i.test(error.message) ? "حساب شما غیرفعال شده است. با مدیر سیستم تماس بگیرید." : "نام کاربری یا رمز عبور اشتباه است");
+      }
       return;
     }
     const me = await queryClient.fetchQuery({ ...meQuery, staleTime: 0 });
